@@ -1,0 +1,13 @@
+{
+  "is_placeholder": true,
+  "methods": [
+    {"name": "Classical OpenCV", "accuracy": 0.78, "precision": 0.74, "recall": 0.80, "f1": 0.77, "ms_per_image": 4, "confusion": {"tn": 210, "fp": 60, "fn": 50, "tp": 200}},
+    {"name": "Baseline CNN", "accuracy": 0.95, "precision": 0.94, "recall": 0.96, "f1": 0.95, "ms_per_image": 18, "confusion": {"tn": 255, "fp": 15, "fn": 10, "tp": 240}},
+    {"name": "MobileNetV2 (Transfer Learning)", "accuracy": 0.98, "precision": 0.98, "recall": 0.99, "f1": 0.98, "ms_per_image": 25, "confusion": {"tn": 265, "fp": 5, "fn": 3, "tp": 247}}
+  ],
+  "failure_cases": [
+    {"title": "Low-contrast hairline crack", "method": "Classical OpenCV", "reason": "The crack is thinner and fainter than the surface texture, so edge detection treats it as noise."},
+    {"title": "Bright reflection flagged as defect", "method": "Classical OpenCV", "reason": "A specular highlight creates strong edges, causing a false alarm."},
+    {"title": "Very small blowhole missed", "method": "Baseline CNN", "reason": "After downscaling to 128x128 the defect covers only a few pixels."}
+  ]
+}
