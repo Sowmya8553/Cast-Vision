@@ -3,5 +3,5 @@ uvicorn==0.55.0
 python-multipart==0.0.34
 opencv-python-headless==5.0.0.93
 numpy==2.5.4
-Pillow==13.0.0.post1
+Pillow==13.0.0
 pymongo==4.20.2
